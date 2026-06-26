@@ -11,6 +11,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -40,15 +41,15 @@ object SignLinkTheme {
 
 // ── Light Color Scheme ────────────────────────────────────────
 private val LightColorScheme = lightColorScheme(
-    primary = Color(0xFF008399), // SignLinkTeal400
+    primary = Color(0xFF008399),
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFADEAFF), // SignLinkTeal100
-    onPrimaryContainer = Color(0xFF001F26), // Primary10
+    primaryContainer = Color(0xFFADEAFF),
+    onPrimaryContainer = Color(0xFF001F26),
     
-    secondary = Color(0xFF006173), // SignLinkTeal500
+    secondary = Color(0xFF006173),
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFADEAFF), // SignLinkTeal100
-    onSecondaryContainer = Color(0xFF00363F), // Primary20
+    secondaryContainer = Color(0xFFADEAFF),
+    onSecondaryContainer = Color(0xFF00363F),
     
     tertiary = Color(0xFF6D5677),
     onTertiary = Color.White,
@@ -58,7 +59,7 @@ private val LightColorScheme = lightColorScheme(
     error = Error,
     onError = Color.White,
     
-    background = Color(0xFFD6F6FF), // Light Sky Blue
+    background = Color(0xFFD6F6FF),
     onBackground = Color(0xFF001F26),
     surface = Color.White,
     onSurface = Color(0xFF001F26),
@@ -69,12 +70,12 @@ private val LightColorScheme = lightColorScheme(
 
 // ── Dark Color Scheme ─────────────────────────────────────────
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFF00E5FF), // SignLinkCyan - Brighter for Dark Mode
+    primary = Color(0xFF00E5FF),
     onPrimary = Color(0xFF001F26),
-    primaryContainer = Color(0xFF004F5C), // Primary30
+    primaryContainer = Color(0xFF004F5C),
     onPrimaryContainer = Color(0xFFADEAFF),
     
-    secondary = Color(0xFF55D6F3), // Primary80
+    secondary = Color(0xFF55D6F3),
     onSecondary = Color(0xFF00363F),
     secondaryContainer = Color(0xFF00363F),
     onSecondaryContainer = Color(0xFFADEAFF),
@@ -84,12 +85,12 @@ private val DarkColorScheme = darkColorScheme(
     tertiaryContainer = Color(0xFF6D5677),
     onTertiaryContainer = Color(0xFFF6D9FF),
     
-    error = Color(0xFFE57373), // Better blending red for Dark Mode
+    error = Color(0xFFE57373),
     onError = Color(0xFF310001),
     
-    background = Color(0xFF001D26), // SignLinkTeal900
+    background = Color(0xFF001D26),
     onBackground = Color(0xFFADEAFF),
-    surface = Color(0xFF001F26), // Primary10
+    surface = Color(0xFF001F26),
     onSurface = Color(0xFFADEAFF),
     surfaceVariant = Color(0xFF00363F),
     onSurfaceVariant = Color(0xFFADEAFF),
@@ -114,7 +115,8 @@ private val HighContrastColorScheme = darkColorScheme(
 @Composable
 fun SignLinkTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
-    dynamicColor: Boolean = false, // Disabled to keep the branded blue theme as default
+    textSizeScale: Float = 1.0f,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val darkTheme = when (themeMode) {
@@ -144,9 +146,75 @@ fun SignLinkTheme(
         }
     }
 
+    // Apply scaling to typography
+    val scaledTypography = remember(textSizeScale) {
+        SignLinkTypography.copy(
+            displayLarge = SignLinkTypography.displayLarge.copy(
+                fontSize = SignLinkTypography.displayLarge.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.displayLarge.lineHeight * textSizeScale
+            ),
+            displayMedium = SignLinkTypography.displayMedium.copy(
+                fontSize = SignLinkTypography.displayMedium.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.displayMedium.lineHeight * textSizeScale
+            ),
+            displaySmall = SignLinkTypography.displaySmall.copy(
+                fontSize = SignLinkTypography.displaySmall.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.displaySmall.lineHeight * textSizeScale
+            ),
+            headlineLarge = SignLinkTypography.headlineLarge.copy(
+                fontSize = SignLinkTypography.headlineLarge.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.headlineLarge.lineHeight * textSizeScale
+            ),
+            headlineMedium = SignLinkTypography.headlineMedium.copy(
+                fontSize = SignLinkTypography.headlineMedium.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.headlineMedium.lineHeight * textSizeScale
+            ),
+            headlineSmall = SignLinkTypography.headlineSmall.copy(
+                fontSize = SignLinkTypography.headlineSmall.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.headlineSmall.lineHeight * textSizeScale
+            ),
+            titleLarge = SignLinkTypography.titleLarge.copy(
+                fontSize = SignLinkTypography.titleLarge.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.titleLarge.lineHeight * textSizeScale
+            ),
+            titleMedium = SignLinkTypography.titleMedium.copy(
+                fontSize = SignLinkTypography.titleMedium.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.titleMedium.lineHeight * textSizeScale
+            ),
+            titleSmall = SignLinkTypography.titleSmall.copy(
+                fontSize = SignLinkTypography.titleSmall.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.titleSmall.lineHeight * textSizeScale
+            ),
+            bodyLarge = SignLinkTypography.bodyLarge.copy(
+                fontSize = SignLinkTypography.bodyLarge.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.bodyLarge.lineHeight * textSizeScale
+            ),
+            bodyMedium = SignLinkTypography.bodyMedium.copy(
+                fontSize = SignLinkTypography.bodyMedium.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.bodyMedium.lineHeight * textSizeScale
+            ),
+            bodySmall = SignLinkTypography.bodySmall.copy(
+                fontSize = SignLinkTypography.bodySmall.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.bodySmall.lineHeight * textSizeScale
+            ),
+            labelLarge = SignLinkTypography.labelLarge.copy(
+                fontSize = SignLinkTypography.labelLarge.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.labelLarge.lineHeight * textSizeScale
+            ),
+            labelMedium = SignLinkTypography.labelMedium.copy(
+                fontSize = SignLinkTypography.labelMedium.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.labelMedium.lineHeight * textSizeScale
+            ),
+            labelSmall = SignLinkTypography.labelSmall.copy(
+                fontSize = SignLinkTypography.labelSmall.fontSize * textSizeScale,
+                lineHeight = SignLinkTypography.labelSmall.lineHeight * textSizeScale
+            )
+        )
+    }
+
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = SignLinkTypography,
+        typography = scaledTypography,
         content = {
             val customColors = when {
                 themeMode == ThemeMode.HIGH_CONTRAST -> SignLinkColors(SuccessHC, ErrorHC)
